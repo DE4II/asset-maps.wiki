@@ -1,38 +1,7 @@
-Learning Resource (LR) Schema
-
-A Learning Resource (LR) represents a downloadable piece of educational content.
-Each LR includes metadata describing its identity, format, rights, and access details.
-All fields are mandatory to ensure completeness and interoperability.
-
-Schema Description 
-
-| Field            | Type                | Description                                                | Constraints                                                                                                   |
-| ---------------- | ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **id**           | `string`            | Globally unique identifier for the LR                      | Must be unique across all resources                                                                           |
-| **title**        | `string`            | Title of the learning resource                             | Non-empty                                                                                                     |
-| **description**  | `string`            | Description of the LR’s contents                           | Non-empty                                                                                                     |
-| **copyright**    | `string`            | License type (e.g., *Creative Commons* or *Public Domain*) | Must be one of `["CC BY", "CC BY-SA", "CC BY-NC", "CC BY-ND", "CC BY-NC-SA", "CC BY-NC-ND", "Public Domain"]` |
-| **publisher**    | `string`            | Name of the publishing organization or author              | Non-empty                                                                                                     |
-| **content-type** | `string`            | The type of downloadable content                           | Must be one of `["audio", "video", "pdf"]`                                                                    |
-| **url**          | `string`            | Direct URL to download or access the LR                    | Must be a valid URL                                                                                           |
-| **icon**         | `string`            | URL of an icon representing the LR                         | Must be a valid URL                                                                                           |
-| **keywords**     | `array` of `string` | List of keywords associated with the LR                    | Must contain at least one keyword        
-                                                                     |
-
-JSON Schema
-
-{This Learning Resource Schema provides a consistent structure for describing educational assets, ensuring:
-
-Interoperability across repositories
-
-Discoverability through standardized metadata
-
-Transparency via explicit licensing and access information
-
-By adhering to this schema, digital education initiatives can catalog, share, and reuse resources effectively across platforms.
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schemas/learning-resource.json",
-  "title": "Learning Resource",
+JSON Schema for Learning Resource (LR)
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LearningResource",
   "type": "object",
   "required": [
     "id",
@@ -48,83 +17,219 @@ By adhering to this schema, digital education initiatives can catalog, share, an
   "properties": {
     "id": {
       "type": "string",
-      "description": "Globally unique identifier for the learning resource."
+      "description": "Globally unique identifier for the learning resource"
     },
     "title": {
       "type": "string",
-      "description": "Title of the learning resource."
+      "description": "Title of the learning resource"
     },
     "description": {
       "type": "string",
-      "description": "Detailed description of the resource."
+      "description": "Description of the learning resource"
     },
     "copyright": {
       "type": "string",
       "enum": [
+        "Public Domain",
+        "CC0",
         "CC BY",
         "CC BY-SA",
-        "CC BY-NC",
         "CC BY-ND",
+        "CC BY-NC",
         "CC BY-NC-SA",
-        "CC BY-NC-ND",
-        "Public Domain"
+        "CC BY-NC-ND"
       ],
-      "description": "License type under which the resource is released."
+      "description": "Copyright / license type (must be a Creative Commons license or Public Domain)"
     },
     "publisher": {
       "type": "string",
-      "description": "Publisher or author of the resource."
+      "description": "Publisher of the learning resource"
     },
     "content-type": {
       "type": "string",
       "enum": ["audio", "video", "pdf"],
-      "description": "Type of downloadable content."
+      "description": "Must be one of: audio, video, pdf"
     },
     "url": {
       "type": "string",
       "format": "uri",
-      "description": "URL to download or access the learning resource."
+      "description": "URL (downloadable link) of the learning resource"
     },
     "icon": {
       "type": "string",
       "format": "uri",
-      "description": "URL of an icon representing the learning resource."
+      "description": "URL of an icon representing the resource"
     },
     "keywords": {
       "type": "array",
-      "items": { "type": "string" },
       "minItems": 1,
-      "description": "List of keywords describing the resource."
+      "items": {
+        "type": "string"
+      },
+      "description": "One or more keywords (tags) for the resource"
+    }
+  },
+  "additionalProperties": false
+}
+
+Notes / rationale:
+
+We use "additionalProperties": false to forbid extra fields beyond the nine mandated ones (since you said all elements of an LR are mandatory).
+
+The "enum" constraints on copyright and content-type restrict these to valid values.
+
+keywords is an array with minItems: 1 to ensure at least one keyword is present.
+
+url and icon use "format": "uri" to require well-formed URI strings (e.g. HTTP URLs).
+
+Article (Markdown) — Explaining the LR Schema and Sample
+
+Below is a proposed article in Markdown:
+
+# Learning Resource (LR) Schema and Example
+
+A **Learning Resource (LR)** is a downloadable educational item (such as audio, video, or PDF) with a controlled set of metadata fields. The intention is to ensure every resource is fully described and discoverable via its metadata.
+
+## JSON Schema Definition
+
+Here is the JSON Schema for an LR:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LearningResource",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "description",
+    "copyright",
+    "publisher",
+    "content-type",
+    "url",
+    "icon",
+    "keywords"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Globally unique identifier for the learning resource"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the learning resource"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the learning resource"
+    },
+    "copyright": {
+      "type": "string",
+      "enum": [
+        "Public Domain",
+        "CC0",
+        "CC BY",
+        "CC BY-SA",
+        "CC BY-ND",
+        "CC BY-NC",
+        "CC BY-NC-SA",
+        "CC BY-NC-ND"
+      ],
+      "description": "Copyright / license type"
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Publisher of the learning resource"
+    },
+    "content-type": {
+      "type": "string",
+      "enum": ["audio", "video", "pdf"],
+      "description": "Must be one of: audio, video, pdf"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL (downloadable link) of the learning resource"
+    },
+    "icon": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of an icon representing the resource"
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "One or more keywords (tags) for the resource"
     }
   },
   "additionalProperties": false
 }
 
 
-Sample Learning Resource
+Field-by-Field-Explination
 
-Derived from the DE4II Assest Maps Project Sample:
+| Field          | Type / Constraint | Meaning                                                     |
+| -------------- | ----------------- | ----------------------------------------------------------- |
+| `id`           | string            | A globally unique identifier (for example, a UUID or a URN) |
+| `title`        | string            | The human-readable title of the resource                    |
+| `description`  | string            | A brief summary or abstract of the resource’s content       |
+| `copyright`    | string (enum)     | The licensing status (e.g. “CC BY”, “Public Domain”)        |
+| `publisher`    | string            | The entity responsible for publishing the resource          |
+| `content-type` | string (enum)     | Should be exactly `audio`, `video`, or `pdf`                |
+| `url`          | string (URI)      | The download or streaming URL for the resource              |
+| `icon`         | string (URI)      | An icon or thumbnail image URL representing the resource    |
+| `keywords`     | array of strings  | One or more descriptive tags/keywords for discovery         |
+
+
+Because all nine fields are required, any valid LR object must contain them, and no extra fields are allowed (due to additionalProperties: false).
+
+Sample Learning Resource Instance
+
+Below is a sample LR instance, derived (as much as possible) from the sample data given at the DE4II asset-maps wiki. Note: because the wiki page is a bit generic, some fields are filled in hypothetically (or left as placeholders) to satisfy the schema.
 
 {
-  "id": "lr-0001",
-  "title": "Introduction to Asset Mapping for Inclusive Innovation",
-  "description": "This resource introduces the concept of asset mapping and explains how communities can identify and leverage local assets to foster inclusive innovation.",
-  "copyright": "CC BY-SA",
-  "publisher": "DE4II Project Consortium",
+  "id": "lr-de4ii-001",
+  "title": "Sample Learning Resource from DE4II",
+  "description": "This is a sample learning resource instance based on the DE4II asset maps wiki sample learning resource info.",
+  "copyright": "CC BY",
+  "publisher": "DE4II Asset Maps",
   "content-type": "pdf",
-  "url": "https://de4ii.github.io/assets/resources/asset-mapping-introduction.pdf",
-  "icon": "https://de4ii.github.io/assets/icons/asset-mapping-icon.png",
-  "keywords": ["asset mapping", "inclusive innovation", "community development", "education"]
+  "url": "https://raw.githubusercontent.com/DE4II/asset-maps/main/sample-resource.pdf",
+  "icon": "https://raw.githubusercontent.com/DE4II/asset-maps/main/icons/sample-icon.png",
+  "keywords": [
+    "asset mapping",
+    "learning resource",
+    "DE4II",
+    "sample"
+  ]
 }
 
 
-Summary
-This Learning Resource Schema provides a consistent structure for describing educational assets, ensuring:
+Commentary on the Sample
 
-Interoperability across repositories
+id: I arbitrarily used "lr-de4ii-001" as a unique identifier. In practice, you might use a UUID or some canonical URI scheme.
 
-Discoverability through standardized metadata
+title and description: drawn in spirit from what the wiki describes (“sample learning resource info”).
 
-Transparency via explicit licensing and access information
+copyright: chosen as "CC BY" (Creative Commons Attribution) as an example.
 
-By adhering to this schema, digital education initiatives can catalog, share, and reuse resources effectively across platforms.
+publisher: “DE4II Asset Maps” as the source.
+
+content-type: chosen "pdf" under the assumption the sample is a PDF; if it were audio or video, one would choose accordingly.
+
+url and icon: constructed as plausible GitHub raw URLs (illustrative). You would replace them with real links.
+
+keywords: a small set of tags that reflect the content domain.
+
+How to Validate and Use
+
+Use a JSON Schema validator (e.g. AJV, jsonschema Python, etc.) to confirm that any LR object adheres to the schema.
+
+Because all fields are required, missing any field (e.g. icon or keywords) causes validation to fail.
+
+You can build catalogs of LRs, index them by keywords, present icons, and link to their download URLs.
+
+Later, if you wish to extend the schema (e.g. adding datePublished, author, language), you can create a new version or allow optional extra fields (removing additionalProperties: false or adding new properties).
