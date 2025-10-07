@@ -5,6 +5,7 @@ Each LR includes metadata describing its identity, format, rights, and access de
 All fields are mandatory to ensure completeness and interoperability.
 
 Schema Description 
+
 | Field            | Type                | Description                                                | Constraints                                                                                                   |
 | ---------------- | ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | **id**           | `string`            | Globally unique identifier for the LR                      | Must be unique across all resources                                                                           |
@@ -17,8 +18,18 @@ Schema Description
 | **icon**         | `string`            | URL of an icon representing the LR                         | Must be a valid URL                                                                                           |
 | **keywords**     | `array` of `string` | List of keywords associated with the LR                    | Must contain at least one keyword        
                                                                      |
+
 JSON Schema
-{
+
+{This Learning Resource Schema provides a consistent structure for describing educational assets, ensuring:
+
+Interoperability across repositories
+
+Discoverability through standardized metadata
+
+Transparency via explicit licensing and access information
+
+By adhering to this schema, digital education initiatives can catalog, share, and reuse resources effectively across platforms.
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/schemas/learning-resource.json",
   "title": "Learning Resource",
@@ -91,7 +102,9 @@ JSON Schema
 
 
 Sample Learning Resource
+
 Derived from the DE4II Assest Maps Project Sample:
+
 {
   "id": "lr-0001",
   "title": "Introduction to Asset Mapping for Inclusive Innovation",
