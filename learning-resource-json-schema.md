@@ -168,7 +168,7 @@ Here is the JSON Schema for an LR:
   "additionalProperties": false
 }
 
-
+```
 Field-by-Field-Explination
 
 | Field          | Type / Constraint | Meaning                                                     |
@@ -189,7 +189,6 @@ Because all nine fields are required, any valid LR object must contain them, and
 Sample Learning Resource Instance
 
 Below is a sample LR instance, derived (as much as possible) from the sample data given at the DE4II asset-maps wiki. Note: because the wiki page is a bit generic, some fields are filled in hypothetically (or left as placeholders) to satisfy the schema.
-
 {
   "id": "lr-de4ii-001",
   "title": "Sample Learning Resource from DE4II",
